@@ -22,7 +22,7 @@ impl Matrix {
     /// Паника, если data.len() != rows * cols.
     pub fn from_vec(rows: usize, cols: usize, data: Vec<f32>) -> Self {
         if rows * cols != data.len() {
-            panic!("data.len() != rows * cols")
+            panic!("from_vec: {rows} x {cols} требует {} элементов, получено {}", rows * cols, data.len());
         }
 
         Matrix { rows, cols, data }
@@ -65,13 +65,24 @@ impl Matrix {
         let (m, k, n) = (self.rows, self.cols, o.cols);
         let mut res = Matrix::zeros(m, n);
 
+        // for i in 0..m {
+        //     for j in 0..n {
+        //         let mut acc = 0.0;
+        //         for p in 0..k {
+        //             acc += self.data[i * k + p] * o.data[p * n + j];
+        //         }
+        //         res.data[i * n + j] = acc;
+        //     }
+        // }
+
         for i in 0..m {
-            for j in 0..n {
-                let mut acc = 0.0;
-                for p in 0..k {
-                    acc += self.data[i * k + p] * o.data[p * n + j];
+            let out_row = &mut res.data[i * n..(i + 1) * n];
+            for p in 0..k {
+                let a = self.data[i * k + p];
+                let b_row = &o.data[p * n..(p + 1) * n];
+                for (c, &b) in out_row.iter_mut().zip(b_row) {
+                    *c += a * b;
                 }
-                res.data[i * n + j] = acc;
             }
         }
 
@@ -84,7 +95,7 @@ impl Matrix {
 
         for i in 0..m {
             for j in 0..n {
-                res[(j, i)] = self[(i, j)]
+                res[(j, i)] = self[(i, j)];
             }
         }
 
@@ -92,38 +103,67 @@ impl Matrix {
     }
 
     pub fn map(&self, f: impl Fn(f32) -> f32) -> Matrix {
-        todo!("модуль 0: Matrix::map")
+        Matrix { rows: self.rows, cols: self.cols, data: self.data.iter().map(|&x| f(x)).collect() }
+    }
+
+    fn zip_with(&self, o: &Matrix, name: &str, f: impl Fn(f32, f32) -> f32) -> Matrix {
+        if self.rows != o.rows || self.cols != o.cols {
+            panic!("{name}: {}x{} vs {}x{}", self.rows, self.cols, o.rows, o.cols);
+        }
+        let data = self.data.iter().zip(&o.data).map(|(&a, &b)| f(a, b)).collect();
+        Matrix { rows: self.rows, cols: self.cols, data }
     }
 
     /// Поэлементные операции: паника при разных формах.
     pub fn add(&self, o: &Matrix) -> Matrix {
-        todo!("модуль 0: Matrix::add")
+        self.zip_with(o, "add", |a, b| a + b)
     }
 
     pub fn sub(&self, o: &Matrix) -> Matrix {
-        todo!("модуль 0: Matrix::sub")
+        self.zip_with(o, "sub", |a, b| a - b)
     }
 
     pub fn mul_elem(&self, o: &Matrix) -> Matrix {
-        todo!("модуль 0: Matrix::mul_elem")
+        self.zip_with(o, "mul_elem", |a, b| a * b)
     }
 
     pub fn scale(&self, k: f32) -> Matrix {
-        todo!("модуль 0: Matrix::scale")
+        self.map(|x| x * k)
     }
 
     /// Прибавить строку 1×cols к каждой строке.
     pub fn add_row_broadcast(&self, row: &Matrix) -> Matrix {
-        todo!("модуль 0: Matrix::add_row_broadcast")
+        if row.rows() != 1 || row.cols() != self.cols() {
+            panic!("add_row_broadcast: {}x{} + {}x{} (нужна строка 1x{})",
+                   self.rows, self.cols, row.rows, row.cols, self.cols);
+        }
+
+        let (m, n) = (self.rows, self.cols);
+        let mut res = Matrix::zeros(m, n);
+        for i in 0..m {
+            for j in 0..n {
+                res[(i, j)] = self[(i, j)] + row[(0, j)];
+            }
+        }
+
+        res
     }
 
     /// Сумма по строкам → 1×cols.
     pub fn sum_rows(&self) -> Matrix {
-        todo!("модуль 0: Matrix::sum_rows")
+        let mut res = Matrix::zeros(1, self.cols);
+
+        for i in 0..self.rows {
+            for j in 0..self.cols {
+                res[(0, j)] += self.data[i * self.cols + j];
+            }
+        }
+
+        res
     }
 
     pub fn sum(&self) -> f32 {
-        todo!("модуль 0: Matrix::sum")
+        self.data.iter().sum()
     }
 }
 
@@ -153,6 +193,16 @@ impl IndexMut<(usize, usize)> for Matrix {
 /// Печать матрицы по строкам (формат — см. тест display_* в tests/module0.rs).
 impl std::fmt::Display for Matrix {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        todo!("модуль 0: Display")
+        for r in 0..self.rows {
+            write!(f, "[")?;
+            for c in 0..self.cols {
+                if c > 0 {
+                    write!(f, ", ")?;
+                }
+                write!(f, "{}", self[(r, c)])?;
+            }
+            writeln!(f, "]")?;
+        }
+        Ok(())
     }
 }
