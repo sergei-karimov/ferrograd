@@ -1,6 +1,6 @@
 //! Модуль 2 — тесты для самопроверки.   cargo test --test module2
 //!
-//! Ожидаемый API (см. PDF модуля 2), всё в mygrad::layers:
+//! Ожидаемый API (см. PDF модуля 2), всё в ferrograd::layers:
 //!   trait Layer { forward(&mut self, &Matrix) -> Matrix; backward(&mut self, &Matrix) -> Matrix;
 //!                 step(&mut self, lr: f32) {} }
 //!   Dense { pub w: Matrix (in×out), pub b: Matrix (1×out), pub dw: Matrix, pub db: Matrix, … }
@@ -10,9 +10,9 @@
 //!   Sequential::new(Vec<Box<dyn Layer>>) с forward / backward / step
 //!   mse(pred, target) -> (f32, Matrix): среднее (p−t)² по ВСЕМ элементам и его градиент
 
-use mygrad::layers::{mse, Dense, Layer, Relu, Sequential, Sigmoid, Tanh};
-use mygrad::matrix::Matrix;
-use mygrad::rng::Rng;
+use ferrograd::layers::{mse, Dense, Layer, Relu, Sequential, Sigmoid, Tanh};
+use ferrograd::matrix::Matrix;
+use ferrograd::rng::Rng;
 
 /// L = Σ (layer(x) ⊙ R). Тогда dL/dY = R — удобно проверять любой слой.
 fn probe_loss(layer: &mut dyn Layer, x: &Matrix, r: &Matrix) -> f32 {

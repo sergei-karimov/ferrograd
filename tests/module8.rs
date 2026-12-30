@@ -4,19 +4,19 @@
 //! Ожидаемый API (см. PDF модуля 8):
 //!   Tensor::shift_down(&self, k) -> Tensor      — строки сдвинуты вниз на k, сверху нули
 //!   Tensor::softmax_rows(&self) -> Tensor       — softmax в каждой строке
-//!   mygrad::nn::RmsNorm::new(dim)                — pub weight (1×dim, старт = 1); Module
-//!   mygrad::nn::CausalConv::new(c_in, c_out, kernel, dilation, &mut Rng) — Module, T×c_in → T×c_out
+//!   ferrograd::nn::RmsNorm::new(dim)                — pub weight (1×dim, старт = 1); Module
+//!   ferrograd::nn::CausalConv::new(c_in, c_out, kernel, dilation, &mut Rng) — Module, T×c_in → T×c_out
 //!       y[t] = b + Σₖ x[t − (kernel−1−k)·dilation] · Wₖ   (за пределами начала — нули)
-//!   mygrad::nn::CausalSelfAttention::new(d_model, n_heads, &mut Rng) — Module, T×d → T×d
-//!   mygrad::moe::MoE::new(d, n_experts, top_k, hidden, &mut Rng)
+//!   ferrograd::nn::CausalSelfAttention::new(d_model, n_heads, &mut Rng) — Module, T×d → T×d
+//!   ferrograd::moe::MoE::new(d, n_experts, top_k, hidden, &mut Rng)
 //!       forward(&self, x) -> (Tensor T×d, Tensor aux 1×1); gates(&self, x) -> Matrix T×n_experts;
 //!       parameters() -> Vec<Tensor>
 
-use mygrad::matrix::Matrix;
-use mygrad::moe::MoE;
-use mygrad::nn::{CausalConv, CausalSelfAttention, Module, RmsNorm};
-use mygrad::rng::Rng;
-use mygrad::tensor::Tensor;
+use ferrograd::matrix::Matrix;
+use ferrograd::moe::MoE;
+use ferrograd::nn::{CausalConv, CausalSelfAttention, Module, RmsNorm};
+use ferrograd::rng::Rng;
+use ferrograd::tensor::Tensor;
 
 fn check(name: &str, a: f32, n: f32) {
     let tol = 3e-3 + 3e-2 * a.abs().max(n.abs());

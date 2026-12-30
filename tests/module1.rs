@@ -1,12 +1,12 @@
 //! Модуль 1 — тесты для самопроверки.   cargo test --test module1
 //!
 //! Ожидаемый API (см. PDF модуля 1):
-//!   mygrad::perceptron::Perceptron —
+//!   ferrograd::perceptron::Perceptron —
 //!     new(n_inputs) (веса и bias = 0), with_weights(w, b), weights() -> &[f32], bias() -> f32,
 //!     predict(&self, &[f32]) -> u8   (1, если w·x + b > 0 СТРОГО, иначе 0)
 //!     train_epoch(&mut self, &[(Vec<f32>, u8)], lr) -> usize   (число ошибок за эпоху)
 
-use mygrad::perceptron::Perceptron;
+use ferrograd::perceptron::Perceptron;
 
 fn table(f: impl Fn(u8, u8) -> u8) -> Vec<(Vec<f32>, u8)> {
     [(0, 0), (0, 1), (1, 0), (1, 1)]

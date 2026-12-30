@@ -1,6 +1,6 @@
 //! Модуль 7 — тесты для самопроверки.   cargo test --release --test module7
 //!
-//! Ожидаемый API (см. PDF модуля 7), mygrad::backend:
+//! Ожидаемый API (см. PDF модуля 7), ferrograd::backend:
 //!   enum Unary { Neg, Exp, Log, Tanh, Sigmoid, Relu, Sqrt }
 //!   trait Backend {
 //!       type Storage: Clone;
@@ -17,8 +17,8 @@
 //! Когда напишешь GPU-бэкенд, раскомментируй строку в самом низу и запусти:
 //!     cargo test --release --features gpu --test module7
 
-use mygrad::backend::{Backend, CpuBackend, Unary};
-use mygrad::rng::Rng;
+use ferrograd::backend::{Backend, CpuBackend, Unary};
+use ferrograd::rng::Rng;
 
 /// Наивная «эталонная» матрица: (rows, cols, data)
 type M = (usize, usize, Vec<f32>);
@@ -181,4 +181,4 @@ macro_rules! conformance {
 
 conformance!(cpu, CpuBackend);
 // #[cfg(feature = "gpu")]
-// conformance!(gpu, mygrad::backend::GpuBackend);
+// conformance!(gpu, ferrograd::backend::GpuBackend);

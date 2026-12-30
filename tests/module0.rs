@@ -1,10 +1,10 @@
 //! Модуль 0 — тесты для самопроверки.
-//! Положи этот файл в `tests/module0.rs` своего крейта `mygrad` и запусти:
+//! Положи этот файл в `tests/module0.rs` своего крейта `ferrograd` и запусти:
 //!     cargo test --test module0
 //!
 //! Ожидаемый API (см. PDF модуля 0):
-//!   mygrad::rng::Rng      — new, next_u64, uniform, normal, below
-//!   mygrad::matrix::Matrix — zeros, from_vec, randn, rows, cols, data, m[(r, c)],
+//!   ferrograd::rng::Rng      — new, next_u64, uniform, normal, below
+//!   ferrograd::matrix::Matrix — zeros, from_vec, randn, rows, cols, data, m[(r, c)],
 //!                            matmul, transpose, map, add, sub, mul_elem, scale,
 //!                            add_row_broadcast, sum_rows, sum
 

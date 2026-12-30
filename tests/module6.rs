@@ -3,20 +3,20 @@
 //!
 //! Ожидаемый API (см. PDF модуля 6):
 //!   Tensor::narrow_cols(&self, start, len) -> Tensor        — столбцы [start, start+len)
-//!   mygrad::rnn::RnnCell::new(input, hidden, &mut Rng); step(&self, x: &Tensor, h: &Tensor) -> Tensor;
+//!   ferrograd::rnn::RnnCell::new(input, hidden, &mut Rng); step(&self, x: &Tensor, h: &Tensor) -> Tensor;
 //!                                                         parameters() -> Vec<Tensor>
-//!   mygrad::rnn::LstmState { pub h: Tensor, pub c: Tensor }; LstmState::zeros(batch, hidden)
-//!   mygrad::rnn::LstmCell::new(input, hidden, &mut Rng); step(&self, x: &Tensor, s: &LstmState) -> LstmState;
+//!   ferrograd::rnn::LstmState { pub h: Tensor, pub c: Tensor }; LstmState::zeros(batch, hidden)
+//!   ferrograd::rnn::LstmCell::new(input, hidden, &mut Rng); step(&self, x: &Tensor, s: &LstmState) -> LstmState;
 //!                                                         parameters() -> Vec<Tensor>
-//!   mygrad::optim::clip_grad_norm(&[Tensor], max_norm) -> f32 — возвращает норму ДО обрезки
+//!   ferrograd::optim::clip_grad_norm(&[Tensor], max_norm) -> f32 — возвращает норму ДО обрезки
 
-use mygrad::loss::{accuracy, cross_entropy};
-use mygrad::matrix::Matrix;
-use mygrad::nn::{Linear, Module};
-use mygrad::optim::{clip_grad_norm, Adam, Optimizer};
-use mygrad::rng::Rng;
-use mygrad::rnn::{LstmCell, LstmState, RnnCell};
-use mygrad::tensor::Tensor;
+use ferrograd::loss::{accuracy, cross_entropy};
+use ferrograd::matrix::Matrix;
+use ferrograd::nn::{Linear, Module};
+use ferrograd::optim::{clip_grad_norm, Adam, Optimizer};
+use ferrograd::rng::Rng;
+use ferrograd::rnn::{LstmCell, LstmState, RnnCell};
+use ferrograd::tensor::Tensor;
 
 /// Как #[should_panic], но паника заглушки todo!() НЕ засчитывается:
 /// тест пройдёт, только если твой код сам отказался работать с неверными данными.

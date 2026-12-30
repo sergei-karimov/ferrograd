@@ -2,21 +2,21 @@
 //! (в debug-сборке два обучающих теста идут около минуты, в --release — пара секунд)
 //!
 //! Ожидаемый API (см. PDF модуля 5):
-//!   mygrad::text::Vocab — from_text(&str), size(), encode(&str) -> Vec<usize>, decode(&[usize]) -> String
+//!   ferrograd::text::Vocab — from_text(&str), size(), encode(&str) -> Vec<usize>, decode(&[usize]) -> String
 //!                         символы отсортированы по возрастанию (как в BTreeSet<char>)
-//!   mygrad::text::train_val_split(&[usize], val_frac) -> (train, val)  — val = ПОСЛЕДНИЕ ⌈…⌉ символы,
+//!   ferrograd::text::train_val_split(&[usize], val_frac) -> (train, val)  — val = ПОСЛЕДНИЕ ⌈…⌉ символы,
 //!                         граница = floor((1 − val_frac) · len)
-//!   mygrad::text::sample_with_temperature(&[f32] logits, temperature, &mut Rng) -> usize
+//!   ferrograd::text::sample_with_temperature(&[f32] logits, temperature, &mut Rng) -> usize
 //!   Tensor::embedding(&self /* таблица V×d */, ids: &[usize]) -> Tensor (len×d)
 //!   Tensor::concat_cols(&[Tensor]) -> Tensor   (склейка по столбцам, строк одинаково)
 
-use mygrad::loss::cross_entropy;
-use mygrad::matrix::Matrix;
-use mygrad::nn::{Linear, Module};
-use mygrad::optim::{Adam, Optimizer};
-use mygrad::rng::Rng;
-use mygrad::tensor::Tensor;
-use mygrad::text::{sample_with_temperature, train_val_split, Vocab};
+use ferrograd::loss::cross_entropy;
+use ferrograd::matrix::Matrix;
+use ferrograd::nn::{Linear, Module};
+use ferrograd::optim::{Adam, Optimizer};
+use ferrograd::rng::Rng;
+use ferrograd::tensor::Tensor;
+use ferrograd::text::{sample_with_temperature, train_val_split, Vocab};
 
 fn check(name: &str, a: f32, n: f32) {
     let tol = 2e-3 + 2e-2 * a.abs().max(n.abs());

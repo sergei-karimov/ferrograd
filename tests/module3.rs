@@ -1,10 +1,10 @@
 //! Модуль 3 — тесты для самопроверки.   cargo test --test module3
 //!
 //! Ожидаемый API (см. PDF модуля 3):
-//! 3а. mygrad::scalar::Value (числа f64)
+//! 3а. ferrograd::scalar::Value (числа f64)
 //!     Value::new(x), data(), grad(), backward()  — backward сам обнуляет градиенты графа
 //!     операторы для ссылок: &a + &b, &a - &b, &a * &b, -&a;  методы tanh(), exp(), powf(k), relu()
-//! 3б. mygrad::tensor::Tensor (обёртка над Matrix, клонируется дёшево — это хэндл)
+//! 3б. ferrograd::tensor::Tensor (обёртка над Matrix, клонируется дёшево — это хэндл)
 //!     Tensor::param(Matrix) (requires_grad = true), Tensor::constant(Matrix), Tensor::scalar(f32)
 //!     value() -> Matrix, set_value(Matrix), grad() -> Option<Matrix> (у параметров),
 //!     shape(), item() -> f32 (для 1×1), zero_grad(), detach(), requires_grad()
@@ -13,11 +13,11 @@
 //!               relu, sigmoid, tanh, exp, log, sqrt, neg, scale(k), transpose,
 //!               sum() -> 1×1, mean() -> 1×1, sum_rows() -> 1×cols, sum_cols() -> rows×1
 
-use mygrad::layers::{Dense, Layer};
-use mygrad::matrix::Matrix;
-use mygrad::rng::Rng;
-use mygrad::scalar::Value;
-use mygrad::tensor::Tensor;
+use ferrograd::layers::{Dense, Layer};
+use ferrograd::matrix::Matrix;
+use ferrograd::rng::Rng;
+use ferrograd::scalar::Value;
+use ferrograd::tensor::Tensor;
 
 /// Как #[should_panic], но паника заглушки todo!() НЕ засчитывается:
 /// тест пройдёт, только если твой код сам отказался работать с неверными данными.

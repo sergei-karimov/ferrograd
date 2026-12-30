@@ -2,30 +2,30 @@
 //! (тяжёлые тесты:  cargo test --release --test module4 -- --ignored)
 //!
 //! Ожидаемый API (см. PDF модуля 4):
-//!   mygrad::nn:    trait Module { forward(&self, &Tensor) -> Tensor; parameters(&self) -> Vec<Tensor> }
+//!   ferrograd::nn:    trait Module { forward(&self, &Tensor) -> Tensor; parameters(&self) -> Vec<Tensor> }
 //!                  Linear::new(in, out, &mut Rng) с pub weight (in×out), pub bias (1×out);
 //!                  Relu, Tanh, Sigmoid (unit-структуры); Sequential::new(Vec<Box<dyn Module>>)
-//!   mygrad::loss:  cross_entropy(&Tensor logits N×C, &[usize]) -> Tensor 1×1 (среднее по батчу)
+//!   ferrograd::loss:  cross_entropy(&Tensor logits N×C, &[usize]) -> Tensor 1×1 (среднее по батчу)
 //!                  accuracy(&Matrix logits, &[usize]) -> f32
-//!   mygrad::optim: trait Optimizer { step(&mut self); zero_grad(&mut self) }
+//!   ferrograd::optim: trait Optimizer { step(&mut self); zero_grad(&mut self) }
 //!                  Sgd::new(params, lr, momentum)  — v = μ·v + g;  w −= lr·v
 //!                  Adam::new(params, lr)           — β1 = 0.9, β2 = 0.999, ε = 1e-8, с поправкой смещения
-//!   mygrad::data:  mnist::load_images(path) -> Result<Matrix, Box<dyn Error>>  (N × rows·cols, пиксели / 255)
+//!   ferrograd::data:  mnist::load_images(path) -> Result<Matrix, Box<dyn Error>>  (N × rows·cols, пиксели / 255)
 //!                  mnist::load_labels(path) -> Result<Vec<u8>, Box<dyn Error>>
 //!                  shuffled_indices(n, &mut Rng) -> Vec<usize>
-//!   mygrad::io:    save_params(path, &[Tensor]) -> io::Result<()>, load_params(path, &[Tensor]) -> io::Result<()>
+//!   ferrograd::io:    save_params(path, &[Tensor]) -> io::Result<()>, load_params(path, &[Tensor]) -> io::Result<()>
 
-use mygrad::data::{mnist, shuffled_indices};
-use mygrad::io::{load_params, save_params};
-use mygrad::loss::{accuracy, cross_entropy};
-use mygrad::matrix::Matrix;
-use mygrad::nn::{Linear, Module, Relu, Sequential, Sigmoid, Tanh};
-use mygrad::optim::{Adam, Optimizer, Sgd};
-use mygrad::rng::Rng;
-use mygrad::tensor::Tensor;
+use ferrograd::data::{mnist, shuffled_indices};
+use ferrograd::io::{load_params, save_params};
+use ferrograd::loss::{accuracy, cross_entropy};
+use ferrograd::matrix::Matrix;
+use ferrograd::nn::{Linear, Module, Relu, Sequential, Sigmoid, Tanh};
+use ferrograd::optim::{Adam, Optimizer, Sgd};
+use ferrograd::rng::Rng;
+use ferrograd::tensor::Tensor;
 
 fn tmp(name: &str) -> String {
-    let dir = std::env::temp_dir().join("mygrad_tests");
+    let dir = std::env::temp_dir().join("ferrograd_tests");
     std::fs::create_dir_all(&dir).unwrap();
     dir.join(name).to_string_lossy().into_owned()
 }
